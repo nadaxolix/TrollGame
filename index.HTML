@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div id="app">
+    <input id="inputfield">
+    <button onclick="StartGame()">Start</button>
+    
+  </div>
+
+  <script>
+    let MyName;
+    let money = 0;
+    let energy = 100;
+    let TrollLife = 200;
+
+    function StartGame(){
+      MyName = document.getElementById('inputfield').value;
+
+    document.getElementById('app').innerHTML = /*HTML*/`
+    <div>Welcome ${MyName}</div>
+    <div id="moneyDiv">money ${money}</div>
+    <div id="energyDiv">energy ${energy}</div>
+    <div id="TrollLifeDiv">TrollLife ${TrollLife}</div>
+    <img height="200" src="0_woW_AgRUHUIIRNzD.webp">
+    <button onClick="pickUpMoney()">pickUpMoney</button>
+    <button onclick="BeatTroll()">Beat Troll</button>
+    `
+   }
+
+   function pickUpMoney(){
+    money = money + 100;
+    document.getElementById('moneyDiv').innerHTML = `money ${money}`
+
+   }
+
+   function BeatTroll(){
+    TrollLife = TrollLife - 20;
+    energy = energy - 10;
+    document.getElementById('energyDiv').innerHTML = `energy ${energy}`
+    document.getElementById('TrollLifeDiv').innerHTML = `TrollLife ${TrollLife}`
+   }
+  </script>
+</body>
+</html>
